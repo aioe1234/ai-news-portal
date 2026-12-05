@@ -21,6 +21,23 @@ export type SummaryArchiveItem = {
 
 export const summaryArchive: SummaryArchiveItem[] = [
   {
+    id: "2026-w49",
+    week: 49,
+    year: 2026,
+    dateRange: "2026.11.29—12.05",
+    score: 99,
+    title: "自主系統的護城河轉向安全節奏、非紅關鍵件與可驗證量產",
+    standfirst: "AI 競爭開始同時管理模型自我改進速度、資安應變容量、模型—晶片閉環與算力融資；UAV 的可信任要求深入電芯、韌體、蜂群靶測與多供應商後勤；Physical AI 則由人形展示推進到萬分之一失敗率、感知平台併購、關節擴產與真實失敗資料。",
+    tags: ["AI", "UAV", "Robot", "AI Agent", "資安應變", "遞迴自我改進", "開放權重模型", "Trainium", "晶片出口", "資料中心融資", "非紅供應鏈", "NDAA", "無人機電池", "蜂群靶機", "C-UAS", "Physical AI", "人形機器人", "3D 感知", "RealSense", "諧波減速器", "具身資料", "台灣供應鏈"],
+    trends: ["AI 由能力競賽轉向安全節奏、應變容量與可融資合規", "UAV 的可信任門檻由整機下沉到電芯、韌體與可重複測試", "Physical AI 由動作展示轉向可靠度、感知平台、關節產能與失敗資料"],
+    taiwanInsight: "把模型發布冷卻／事件應變／晶片與租戶追溯，UAV 的多階 BOM／NDAA 電芯／蜂群靶測／多供應商 C2，以及機器人的萬次任務可靠度／3D 感知校準／十萬級關節產測／失敗資料治理，整合成可被銀行、盟友客戶與工廠共同驗證的資格包。",
+    sections: [
+      { label: "01 · AI", title: "安全節奏、事件應變、模型—晶片閉環與融資合規同時成為控制面", body: "AI 加速攻擊讓事件應變業者拒收客戶，Anthropic 以冷卻期與延後訓練管理自我改進；Amazon 把模型、晶片與設計 Agent 綁成閉環，而晶片出口護欄與許可風險已直接影響亞洲資料中心融資。", recommendation: "建立前沿模型冷卻／第三方評測、預約 IR 容量、Agent 與晶片不可改軌跡；資料中心用租戶 KYC、晶片序號、工作負載與許可狀態建立 lender-ready data room。" },
+      { label: "02 · UAV", title: "非紅供應鏈深入電芯與韌體，蜂群靶測和多供應商後勤成為新基礎設施", body: "美國 Drone Dominance 要求逐階排除受限來源，SES 以 NDAA 合規電芯切入歐洲；Boresight 把蜂群威脅模擬做成服務，EDGE 強調在地主權攔截產能，波蘭則以多份合約擴大訓練與偵察機隊。", recommendation: "建立多階 BOM、電芯／磁材／晶片原產地與韌體庫證據；以蜂群情境庫、開放式 cueing／C2、批次驗收、備件維修與單次攔截成本提供完整 qualification。" },
+      { label: "03 · ROBOT", title: "萬分之一失敗率、感知平台、關節產能與真實資料取代單次展示", body: "Samsung 把工廠門檻指向 99.99% 成功率，中國出口管制抓住關節與軟體底層；Cognex 收購 RealSense 擴張感知平台，SBB Tech 擴充諧波減速器產能，模型公司則爭奪 Physical AI 失敗資料。", recommendation: "以每萬次任務失敗、MTBF、卡料復原與完整班次驗收；推進非中製關節、十萬級產測、深度相機量產校準，以及可匿名化、可重播的場域失敗資料標準。" },
+    ],
+  },
+  {
     id: "2026-w48",
     week: 48,
     year: 2026,
