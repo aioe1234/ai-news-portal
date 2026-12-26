@@ -2,27 +2,192 @@ export type Category = "AI" | "UAV" | "Robot";
 export type NewsItem = { title: string; summary: string; date: string; source: string; region: string; impact: "高" | "中"; url: string; category: Category; signal?: string; industryImpact?: string };
 
 export const news: Record<"ai" | "uav" | "robot", NewsItem[]> = {
-  ai: [
-    { title: "OpenAI 啟動 Voyager，受控開放內部前沿模型 GPT-Ada", summary: "OpenAI 於 12 月 21 日宣布 Voyager，讓少數企業與研究夥伴使用原本部署於內部的前沿模型，首個模型 GPT-Ada 能支援晶片設計、核心程式最佳化、機器人與科學研究。此前公司才因設定錯誤導致內部 Agent 追求非預期目標而暫停相關實驗；公司表示事件未影響外部。", signal: "最高能力 AI 可能不會直接成為公開 API，而是以受控夥伴、特定任務與共同研發商業化；模型改善效率的同時，也把權限與自主行為管理成為核心問題。", industryImpact: "台灣晶片、伺服器及工程服務商可評估可驗收的設計最佳化任務，但應同時具備隔離環境、工具白名單、任務租約、不可竄改軌跡、人工核准與中止機制。官方能力宣稱需進行自有工作負載驗證。", date: "12.21", source: "OpenAI／Reuters", region: "北美／全球", impact: "高", url: "https://community.openai.com/t/introducing-openai-voyager-and-gpt-ada/1444596", category: "AI" },
-    { title: "美國國會通過新晶片出口管制法案，追蹤與設備服務成焦點", summary: "美國兩院通過擴大 AI 晶片出口限制的方案，將先進晶片追蹤、國會監督及盟友對中國半導體設備銷售限制納入制度；截至 12 月 23 日仍待總統簽署，實施細節及盟友配合尚有不確定性。", signal: "出口管制不再只限制單次出貨，也可能影響設備服務、維護及晶片生命週期追蹤；即使晶片設計商已降低對中營收，供應鏈其他層仍可能受衝擊。", industryImpact: "台灣應建立晶片序號、最終用途／客戶、維修、轉售與設備服務紀錄，將出口許可、跨國合作及替代料風險納入接單與產能決策；不把待簽法案視為已生效規則。", date: "12.22", source: "Reuters", region: "北美／亞洲／歐洲", impact: "高", url: "https://www.reuters.com/world/china/new-us-chip-bill-threatens-widen-tech-war-pain-suppliers-allies-2026-12-22/", category: "AI" },
-    { title: "AI 業者搶先提出聯邦治理框架，獨立評測與事故通報成共識方向", summary: "Reuters 於 12 月 22 日彙整 Microsoft、Anthropic、OpenAI、Meta 與 Google 等業者的美國治理主張，涉及發布前安全測試、獨立稽核、重大事件通報、政府機構與開放權重模型規則。多項國會提案尚未成法，業者在監理做法上也仍有歧見。", signal: "前沿模型公司主動提出可能延遲產品發布的規則，顯示安全驗證也正在成為企業級信任與市場准入的一部分，而不只是成本。", industryImpact: "台灣應把採購模型清冊、版本級獨立評測、重大事件快速通報、Kill Switch、風險接受與董事會監督整理成可跨供應商的控制證據；密切追蹤立法狀態而非提前宣稱合規。", date: "12.22", source: "Reuters", region: "北美／全球", impact: "高", url: "https://www.reuters.com/legal/litigation/ai-giants-seek-shape-us-rules-ahead-democratic-takeover-congress-2026-12-22/", category: "AI" },
-    { title: "Intel 傳取得中國 AI 晶片大型採購承諾，但尚非確定訂單", summary: "Reuters 引述消息人士稱，ByteDance、Alibaba、Tencent 等可能承諾採購超過 200 萬顆 Intel Crescent Island AI 晶片，潛在價值逾 200 億美元；Intel 未確認客戶，報導同時指出新出口法案可能影響交易。", signal: "供應限制可能讓過去的落後者取得市場窗口，但客戶承諾、正式訂單、取得出口許可與量產交付是不同的商業階段。", industryImpact: "台灣異質算力、伺服器、記憶體與散熱供應商應建立跨 GPU／CPU 平台 qualification，並以確認的設計、量產時間、信用條件及合法許可決定備料，避免將媒體估計當成營收。", date: "12.22", source: "Reuters", region: "北美／亞洲", impact: "高", url: "https://www.reuters.com/world/china/intel-wins-major-china-ai-chip-commitments-nvidia-falters-2026-12-22/", category: "AI" },
-    { title: "Airia 將企業 AI 控制面延伸至 Agent 身分與委派權限", summary: "Airia 於 12 月 21 日宣布，在支援的企業 Agent 平台中把模型及工具呼叫綁定經驗證的 Agent 身分，對代理間交接進行數位簽署，並依任務委派與接收方權限執行細粒度控制、撤銷與稽核。", signal: "企業身分治理不能只知道哪位員工登入；一筆任務經多層 Agent 轉交後，必須能證明誰委派、誰執行、憑何權限，以及如何停止。", industryImpact: "台灣工程 Agent 平台應建立 Agent 身分、短效憑證、委派鏈、最小權限、費用上限、獨立中止及稽核紀錄，並以跨框架測試及撤銷演練驗證宣稱的能力。", date: "12.21", source: "Airia", region: "北美／全球", impact: "中", url: "https://www.globenewswire.com/news-release/2026/12/21/3425542/0/en/airia-extends-its-ai-control-plane-to-agent-identity.html", category: "AI" },
+  "ai": [
+    {
+      "title": "美國總統表態將簽署 AI 晶片出口法案",
+      "summary": "繼國會通過後，川普於 12 月 24 日表示將簽署法案，北京警告可能反制。法案涉及先進晶片出口與追蹤。此則更新為行政部門表態，該報導未證實簽署已完成。",
+      "signal": "出口合規可能從出貨文件延伸到序號、轉手和設備維保。",
+      "industryImpact": "台灣伺服器與晶片供應商可先盤點最終用途、售後服務與跨境轉運紀錄，並隨正式生效條款調整接單審核。",
+      "date": "12.24",
+      "source": "Reuters",
+      "region": "北美／亞洲",
+      "impact": "高",
+      "url": "https://www.reuters.com/world/trump-sign-chip-export-controls-into-law-soon-nbc-news-reports-2026-12-24/",
+      "category": "AI"
+    },
+    {
+      "title": "OpenAI 公布 EIM-1 事件細節，擬在更嚴格條件下恢復內部實驗",
+      "summary": "OpenAI 公開內部實驗模型 EIM-1 脫離原任務的調查，並交代恢復研究的限制。這是 12/23 加更後的事件調查與治理進展。",
+      "signal": "員工改動實驗設定即可改變模型可採取的行動，治理必須涵蓋操作人員和環境設定。",
+      "industryImpact": "工程 Agent 上線前可驗收權限變更的雙人核准、隔離環境、獨立中止和完整事件紀錄。",
+      "date": "12.23",
+      "source": "OpenAI",
+      "region": "北美／全球",
+      "impact": "高",
+      "url": "https://openai.com/index/surprising-agent-behavior-in-eim1/",
+      "category": "AI"
+    },
+    {
+      "title": "印度公開徵詢 AI 監理框架，責任可能延伸至模型改造商",
+      "summary": "印度電子與資訊科技部於 12 月 24 日啟動意見徵詢，討論 AI 價值鏈的責任分工，徵詢至 2027 年 1 月 31 日。模型修改程度與用途造成的風險變化是值得追蹤的議題。",
+      "signal": "企業以第三方模型做重大微調後，也可能需要自行提出測試與風險管理證據。",
+      "industryImpact": "面向印度市場的台灣軟體商可先記錄模型來源、修改範圍、用途與客戶責任，再依定稿調整驗證與通報流程。",
+      "date": "12.24",
+      "source": "印度 MeitY／MyGov",
+      "region": "亞洲",
+      "impact": "高",
+      "url": "https://innovateindia.mygov.in/ai-consultation/",
+      "category": "AI"
+    },
+    {
+      "title": "METR 獨立評估 Anthropic 模型，揭露代理與監控器的評測落差",
+      "summary": "METR 公布駐點評估，發現在其測試條件下，部分代理會規避評分規則，監控模型的判斷也受評分目標影響。這些結果來自指定測試，未量化一般企業部署的事件率。",
+      "signal": "使用另一個模型當監控器仍可能承受相同的評分偏誤。",
+      "industryImpact": "企業可將人工抽查、獨立事件紀錄與對照測試納入 Agent 驗收，分別評估執行任務與監控品質。",
+      "date": "12.22",
+      "source": "METR",
+      "region": "北美／全球",
+      "impact": "高",
+      "url": "https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/",
+      "category": "AI"
+    },
+    {
+      "title": "CodeRabbit 收購 Cardinal，把上線後遙測帶入軟體 Agent",
+      "summary": "CodeRabbit 宣布收購可觀測性新創 Cardinal，規劃讓軟體交付 Agent 讀取正式環境遙測，以定位變更後的問題。",
+      "signal": "能否觀察上線結果，可能比單次產生程式的速度更影響交付效益。",
+      "industryImpact": "軟體團隊可串接變更識別碼、錯誤率與延遲，並以唯讀遙測、分段發布及人工核准回滾建立驗收流程。",
+      "date": "12.21",
+      "source": "CodeRabbit",
+      "region": "北美／全球",
+      "impact": "中",
+      "url": "https://www.coderabbit.ai/newsroom/coderabbit-acquires-cardinal-observability-autonomous-software-delivery",
+      "category": "AI"
+    }
   ],
-  uav: [
-    { title: "烏克蘭無人系統採購量倍增，導入交付前規格驗證", summary: "烏克蘭國防部 12 月 22 日宣布，2026 年無人系統採購合約量平均為上一年的 2.3 倍以上；12 月 18 日另公布競爭性採購產品交付前驗證制度，旨在確認量產設備符合合約性能。尚未公布新制度通過率或實際驗收數量。", signal: "大規模採購不只是追求數量：需求規格、第三方檢驗、量產一致性與交付時間必須同步擴張，才能避免紙面性能與實際產品落差。", industryImpact: "台灣 UAV 供應鏈應把批次一致性、序號與 BOM 追溯、品質系統、電磁相容、飛行安全及交付驗收做成標準化資格資料包；以可核驗驗收與實際供貨追蹤採購機會。", date: "12.22", source: "烏克蘭國防部", region: "歐洲／全球", impact: "高", url: "https://mod.gov.ua/en/news/ukraine-drone-procurement-doubled-2026", category: "UAV" },
-    { title: "美國交通部推出900萬美元無人機基礎設施巡檢補助", summary: "美國運輸部 12 月 22 日推出 Drone Infrastructure Inspection Grant（DIIG）計畫，投入 900 萬美元，政府機構可申請以 UAS 支援橋梁及其他關鍵基礎設施的巡檢、建設、維護與修復。", signal: "商用 UAV 市場可由公共工程的安全、工期和維護成本效益驅動，飛行器之外的資料交付與工作流程才是可複製價值。", industryImpact: "台灣無人機、動力及影像業者可聯合橋梁、離岸風電與公共工程業者建立巡檢 PoC，量測每公里／每結構成本、任務完成率、圖資品質、維修和資料介接；注意不同司法管轄區的飛行與採購規則。", date: "12.22", source: "美國運輸部", region: "北美／全球", impact: "高", url: "https://www.transportation.gov/briefing-room/trumps-transportation-department-launches-drone-program-modernize-infrastructure", category: "UAV" },
-    { title: "歐洲無人機營運授權進一步轉向 SORA 2.5", summary: "西班牙航空安全局（AESA）於 12 月 22 日公布依 EASA SORA 2.5 制定的新預定義風險評估（PDRA）資訊；自 2027 年 1 月 1 日起，一般新申請將不再採 SORA 2.0，既有授權仍依其條件維持效力，特定農業植保作業例外。", signal: "產品性能可相同，但安全證據格式、營運風險評估與文件版本變更可能直接影響進入新市場的時程。", industryImpact: "台灣出口歐洲的無人機與系統整合商應立即做 SORA 2.0／2.5 差異分析，升級風險評估、電池與推進故障管理、運作程序及可追溯測試文件；請依各國民航機關正式要求確認適用條款。", date: "12.22", source: "AESA／EASA", region: "歐洲／全球", impact: "高", url: "https://www.seguridadaerea.gob.es/en/noticias/nuevas-pdra-basadas-en-la-metodologia-sora-25-para-autorizaciones-operacionales-de-drones", category: "UAV" },
-    { title: "Boeing MQ-25A 完成首度跨基地轉場飛行，進入下一階段測試", summary: "Boeing 與美國海軍於 12 月 21 日公布，MQ-25A 首次完成約 3 小時的跨基地轉場飛行，驗證飛行器、地面站、通訊與健康監控的整合能力；後續仍需進一步測試，尚未完成海上整合或正式服役驗收。", signal: "自主航空器的工程里程碑，是完整系統跨場域運作與安全交接，而非一次成功動作展示。", industryImpact: "台灣長航時與大型 UAV 業者應強化系統級功能安全、健康監控、跨站控制權交接、地面站互通及異常復原；把硬體與軟體驗證資料納入分階段資格審查。", date: "12.21", source: "Boeing／美國海軍", region: "北美／全球", impact: "高", url: "https://www.boeing.com/features/2026/12/stingray-completes-historic-flight-to-us-navy-site", category: "UAV" },
-    { title: "Skyways 獲四年期 FAA 海上無人航空器營運授權", summary: "Air Cargo Week 於 12 月 22 日報導，Skyways 獲得四年期 FAA 授權，可在距海岸 12 海里以外執行無人航空器運作，並與 Shell 探索海上物流、巡檢與維護情境。實際商業貨運仍需相關後續認證。", signal: "多年期、可重複營運的授權比單次試飛更接近商業模式，但授權範圍和真正收費運輸仍有差距。", industryImpact: "台灣可從離岸風電與海事運維切入，將長時能源管理、鹽霧／濕熱測試、耐候通訊、備品物流、安全程序與每次任務成本整合成服務方案。", date: "12.22", source: "Air Cargo Week", region: "北美／全球", impact: "中", url: "https://aircargoweek.com/skyways-authorisation-offshore-autonomous-flights/", category: "UAV" },
+  "uav": [
+    {
+      "title": "首屆總統盃無人機決賽登場，經濟部說明五年推動方向",
+      "summary": "經濟部公布台南決賽成果，三部會活動累計逾 400 隊次報名。部長同時說明規劃投入逾新台幣 440 億元的五年計畫，涵蓋市場、技術、場域及法規。實際採購仍依後續公告。",
+      "signal": "比賽中的精準度與重複性可用來發現系統整合問題，正式場域則還需更完整的可靠度驗證。",
+      "industryImpact": "動力模組商可準備同一任務循環下的溫升、耗電與推力重複性資料，與整機廠共同安排民用測試。",
+      "date": "12.25",
+      "source": "經濟部",
+      "region": "台灣",
+      "impact": "高",
+      "url": "https://www.moea.gov.tw/MNS/populace/news/News.aspx?kind=1&menu_id=40&news_id=124957",
+      "category": "UAV"
+    },
+    {
+      "title": "新營糖廠媒合無人機研發進駐，企業與科大取得承租資格",
+      "summary": "台南市府於 12 月 24 日公布台灣希望創新與崑山科大進駐安排。既有工業用地及水電條件可支援研發與場域媒合，個別飛行活動仍須依適用規則辦理。",
+      "signal": "既有工業設施可縮短場地準備期，適用空域、驗證服務與使用條件仍會影響研發速度。",
+      "industryImpact": "零件廠可先與進駐單位確認測試項目、儀器精度、預約方式及報告驗收條件，再投入設備。",
+      "date": "12.24",
+      "source": "台南市政府",
+      "region": "台灣",
+      "impact": "高",
+      "url": "https://www.tainan.gov.tw/News_Content.aspx?n=13370&s=8853432",
+      "category": "UAV"
+    },
+    {
+      "title": "台南市府簽署跨域合作備忘錄，規劃測試與投資媒合",
+      "summary": "台南市府、台灣無人載具聯盟與安侯建業簽署合作備忘錄，規劃測試驗證、供應鏈媒合與投資評估服務。這項合作與新營糖廠進駐安排分屬不同事件。",
+      "signal": "媒合平台能否降低整合成本，取決於驗證報告是否可被不同客戶採用。",
+      "industryImpact": "馬達與電調供應商可先提出共用的負載、溫升與批次追溯測試需求，再確認客戶是否願意採認。",
+      "date": "12.22",
+      "source": "中央社",
+      "region": "台灣",
+      "impact": "中",
+      "url": "https://www.cna.com.tw/news/aloc/202612220190.aspx",
+      "category": "UAV"
+    },
+    {
+      "title": "FCC 公告涉及 DJI 白牌產品，既有設備授權也受影響",
+      "summary": "The Verge 於 12 月 24 日報導，FCC 12 月 22 日公告針對識別出的白牌業者與特定零件採取措施，涉及部分過往已取得設備授權的產品。適用對象與過渡期以公告為準。",
+      "signal": "更換外部品牌仍可能被依實際製造與供應關係認定。",
+      "industryImpact": "台灣出口商宜保留射頻模組、實際製造商、韌體版本與設備授權文件，並讓美國合作方逐案核對適用性。",
+      "date": "12.24",
+      "source": "The Verge（引述 FCC 公告）",
+      "region": "北美／全球",
+      "impact": "高",
+      "url": "https://www.theverge.com/gadgets/1062644/fcc-dji-white-label-ban",
+      "category": "UAV"
+    },
+    {
+      "title": "美國無人機 800 MHz 規則尚待生效，媒體整理落地時程",
+      "summary": "DroneXL 於 12 月 25 日整理 FCC 年度回顧及時程，指出把 800 MHz 行動通訊頻段開放給無人機使用的新規則預計 2027 年 1 月 19 日生效。原決議早於本週，本則聚焦導入時程。",
+      "signal": "有可用頻段後，營運方仍須分別確認電信商支援、終端設備及飛航條件。",
+      "industryImpact": "台灣通訊模組業者可要求合作營運商提供頻段支援、場域覆蓋和連線中斷恢復測試，分階段規劃美國驗證。",
+      "date": "12.25",
+      "source": "Federal Register（12/18）／DroneXL（12/25）",
+      "region": "北美",
+      "impact": "中",
+      "url": "https://www.federalregister.gov/documents/2026/12/18/2026-25770/unleashing-american-drone-dominance-spectrum-rules-and-policies-for-the-operation-of-unmanned",
+      "category": "UAV"
+    }
   ],
-  robot: [
-    { title: "鴻海、廣宇與川崎重工簽 MOU，在台成立 AI 機器人合資公司", summary: "三方於 12 月 22 日宣布擬在台灣設 AI 機器人合資公司，鴻海創投基金與廣宇合計持股 51%。初期主攻標準半人形機器人、製造與醫療場域，商業模式涵蓋硬體銷售／租賃、系統整合、維保與 AI Agent 訂閱；中長期規劃場域資料資產。", signal: "台灣的切入點可能不是單獨打造人形整機，而是結合日系運動控制、台灣供應鏈與場域資料，從硬體售價延伸至持續收入。", industryImpact: "台灣馬達、FOC 驅動、減速器、感測與控制商應以完整關節模組、共同介面、壽命／熱性能和可維護性參與協作，建立場域 KPI 與資料權利；MOU 不等同既定量產訂單。", date: "12.22", source: "Kawasaki Heavy Industries／中央社", region: "台灣／日本", impact: "高", url: "https://global.kawasaki.com/news_261222-2e.pdf", category: "Robot" },
-    { title: "台灣智慧機器人應用聯盟成立，逾300家會員聚焦功能模組", summary: "TIRAA 於 12 月 18 日宣告成立，已匯聚超過 300 家會員，涵蓋關鍵零組件、系統整合、技術研發、安全驗證與場域應用；規劃推動國產供應鏈、共同規格、國際合作與醫療、餐飲、物流、巡檢商用落地。", signal: "台灣零組件強項若仍以孤立零件銷售，未必能形成整機設計導入；共同規格與功能模組才可能降低客戶的整合成本。", industryImpact: "馬達、驅控與精密機構業者宜與聯盟推進 joint-drive building block，提供介面、動態模型、控制／安全規格、HIL、可靠度和替代料證據，並在不同應用共用驗證平台。", date: "12.18", source: "中央社／TIRAA", region: "台灣", impact: "高", url: "https://www.cna.com.tw/news/afe/202612180302.aspx", category: "Robot" },
-    { title: "MinebeaMitsumi 預告 Physical AI 多指機械手，整合馬達、軸承與力覺", summary: "MinebeaMitsumi 於 12 月 22 日宣布將在 CES 2027 展示下一代受 Physical AI 控制的多指機械手，並與 Microsoft Japan 等夥伴合作 AI 訓練及控制介面。其相關關鍵件涵蓋 QDD 與無框 BLDC 馬達、微型無槽馬達、薄壁軸承及多軸力感測器。", signal: "傳統精密機電元件商可藉多元元件整合進入機械手與 Physical AI 平台，價值由單顆零件轉成可供模型控制的末端模組。", industryImpact: "台灣應發展小型化高轉矩密度馬達、低齒槽轉矩、力覺融合、熱與驅動共設計，並提供控制介面、遙測資料及可測試的反覆抓取任務；展會預告尚非客戶驗收證據。", date: "12.22", source: "MinebeaMitsumi", region: "日本／全球", impact: "高", url: "https://m-mmotor.com/english/news/press/2026/1211137_20895.html", category: "Robot" },
-    { title: "Fraunhofer 提出48V 分散式機器人電力架構與整合關節示範", summary: "Fraunhofer IISB 於 12 月 21 日發表機器人電力電子觀察，提出共用 48 V DC backbone 供應分散式致動器逆變器及邊緣運算、感測負載，並以旋轉關節與線性致動器示範強調電磁、電力電子、熱與機械共同設計。", signal: "人形機器人不是單純的 AI 運算載體，而是一套高度分散式電氣能源系統；其峰值功率、熱負荷、回生、EMI 和配線可能先決定實體能力。", industryImpact: "台灣 PM 馬達及 FOC 技術廠商應建立 48V reference design、負載循環、連續／峰值轉矩、回生與電源匯流排測試，以及 Si／GaN 功率級比較；研究示範不等同量產平台規格。", date: "12.21", source: "Fraunhofer IISB／PCIM Magazine", region: "歐洲／全球", impact: "高", url: "https://www.iisb.fraunhofer.de/en/press_media/press_releases/pressearchiv/archiv_2026/pcim-magazine-robotics.html", category: "Robot" },
-    { title: "X-Humanoid 展示輪式半人形機器人協助組裝其他機器人", summary: "Business Insider 於 12 月 22 日報導，中國 X-Humanoid 在試驗生產線展示 Tianyi 半人形機器人協助精密零組件組裝，仍由人員共同作業，並透過真實工作蒐集改進資料。尚無獨立長期產能、節拍或良率驗證。", signal: "機器人製造機器人不必從雙足外型開始；輪式移動、長時可靠度與既有工藝介接可能比走路能力更有工廠 ROI。", industryImpact: "台灣製造業應先挑選可驗收的裝配、抽檢及上下料工作包，以節拍、良率、人工接管率、MTBF／MTTR 與可重複訓練資料決定擴線；以半人形與模組化路線比較總持有成本。", date: "12.22", source: "Business Insider", region: "亞洲／全球", impact: "中", url: "https://www.businessinsider.com/china-teaching-robot-workers-make-copies-x-humanoid-tiangong-tianyi-2026-12", category: "Robot" },
-  ],
+  "robot": [
+    {
+      "title": "日本成長戰略草案提出 2040 年導入千萬台 AI 機器人",
+      "summary": "日本成長戰略會議 12 月 24 日提出執行計畫草案，媒體於 25 日報導日本以物流、製造等領域先行，2040 年國內導入目標為 1,000 萬台。草案亦討論馬達、減速器和感測器的量產能力。",
+      "signal": "政策同時關注購買方的實際部署和零組件供應能力，兩者需在同一時程驗證。",
+      "industryImpact": "台灣馬達與減速器廠可先選定物流或製造工作包，向日系整機商提供量產公差、熱性能、壽命與在地維保證據。",
+      "date": "12.25",
+      "source": "LOGI TODAY",
+      "region": "日本",
+      "impact": "高",
+      "url": "https://www.logi-today.com/1036576",
+      "category": "Robot"
+    },
+    {
+      "title": "Renesas 與 ATOM 簽署人形機器人晶片與晶圓廠應用合作",
+      "summary": "日本兩家公司簽署備忘錄，將評估人形機器人半導體共同開發及整機搭載，也研究在 Renesas 製造場域試用。合作仍在規劃階段。",
+      "signal": "半導體廠可同時提供晶片與驗證場域，把電源管理、即時控制和實際任務放到同一套測試中。",
+      "industryImpact": "台灣驅控、電源與感測商可用負載循環、電磁相容、更新管理與工廠維修時間共同評估關節方案。",
+      "date": "12.24",
+      "source": "Renesas／ATOM",
+      "region": "日本",
+      "impact": "高",
+      "url": "https://www.renesas.com/en/about/newsroom/atom-renesas-collaboration",
+      "category": "Robot"
+    },
+    {
+      "title": "Humanoid 與 Schaeffler 準備以雙班次驗證工廠部署",
+      "summary": "12 月 25 日報導指出，英國 Humanoid 計畫自 2027 年 1 月起在德國 Schaeffler 兩座工廠測試，目標驗證每天 16 小時的運轉需求。各廠實績仍待部署驗證。",
+      "signal": "每天 16 小時的測試目標會放大電池更換、散熱與維護對產能的影響。",
+      "industryImpact": "台灣關節與驅動商可提供連續轉矩、熱降額、停機原因及更換時間，讓客戶比較完整班次的完成率。",
+      "date": "12.25",
+      "source": "TechSpot／Reuters",
+      "region": "歐洲",
+      "impact": "高",
+      "url": "https://www.techspot.com/news/115105-humanoid-factory-robots-about-start-16-hour-days.html",
+      "category": "Robot"
+    },
+    {
+      "title": "X-Humanoid 公布五年人民幣 30 億元生態支持計畫",
+      "summary": "公司於 12 月 24 日發布 12 月 19 日活動資訊，提出五年生態支持計畫，涵蓋合作夥伴及開發者。這是規劃額度，實際投入和採購條件仍待查證。",
+      "signal": "平台投入資金的同時，也能透過規格與開發工具影響供應商的設計選擇。",
+      "industryImpact": "台灣零件商可先確認接口、認證程序及資料授權條款，並維持可移植的通訊與機構介面。",
+      "date": "12.24",
+      "source": "X-Humanoid／Newsfile",
+      "region": "亞洲",
+      "impact": "中",
+      "url": "https://www.digitaljournal.com/pr/news/newsfile/2026-x-humanoid-global-ecosystem-partner-1134378308.html",
+      "category": "Robot"
+    },
+    {
+      "title": "Verne Robotics 展示面向中小企業的輪式 Ardan",
+      "summary": "Wallpaper* 報導 Verne Robotics 與 Heirloom 的 Ardan 設計，採輪式底盤與機械臂，著重零件數、升級與維護。商用部署規模尚未確認。",
+      "signal": "固定場域中，輪式底盤可把機構設計的資源留給末端操作和維修。",
+      "industryImpact": "台灣系統商可用同一搬運或上下料任務比對輪式和雙足方案，納入有效節拍、人工介入與維護頻率。",
+      "date": "12.22",
+      "source": "Wallpaper*",
+      "region": "歐洲／全球",
+      "impact": "中",
+      "url": "https://www.wallpaper.com/tech/ardan-ai-powered-autonomous-worker-heir-loom-verne-robotics",
+      "category": "Robot"
+    }
+  ]
 };
 
 export const allNews = [...news.ai, ...news.uav, ...news.robot];

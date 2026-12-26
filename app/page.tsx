@@ -1,13 +1,17 @@
 import Link from "next/link";
 import { NewsCard, Shell, TrendChart } from "./components";
-import { news } from "./data";
+import { allNews, news } from "./data";
+import { summaryArchive } from "./executive-summary/archive/data";
 
 export default function Home() {
+  const asiaShare = Math.round(100 * allNews.filter(item => /亞洲|台灣|日本/.test(item.region)).length / allNews.length);
+  const [latestSummary, previousSummary] = summaryArchive;
+  const scoreDelta = latestSummary.score - previousSummary.score;
   return (
     <Shell active="home">
       <section className="hero">
         <div className="hero-copy">
-          <p className="eyebrow">WEEKLY INTELLIGENCE · 2026.12.17—12.23 · 週中加更</p>
+          <p className="eyebrow">WEEKLY INTELLIGENCE · 2026.12.20—12.26</p>
           <h1>掌握每週 AI、UAV 與<br />機器人產業關鍵脈動</h1>
           <p className="lead">精選全球關鍵新聞、產業訊號與決策洞察，<br className="desktop-only" />協助您快速掌握本週趨勢。</p>
           <Link className="primary-cta" href="/executive-summary">查看本週重點 <span>→</span></Link>
@@ -16,8 +20,8 @@ export default function Home() {
           <div className="world-grid" aria-hidden="true">● · · ● · · · ●<br />· ● · · · ● · ·<br />· · ● · ● · · ●</div>
           <TrendChart compact />
           <div className="mini-panels">
-            <div className="mini-card"><span>地區關注分布</span><div className="donut" /><b>亞洲 40%</b></div>
-            <div className="mini-card"><span>本週訊號強度</span><strong>99<small>/100</small></strong><em>與上週持平</em></div>
+            <div className="mini-card"><span>地區關注分布</span><div className="donut" /><b>涉及亞洲 {asiaShare}%</b></div>
+            <div className="mini-card"><span>本週訊號強度</span><strong>{latestSummary.score}<small>/100</small></strong><em>{scoreDelta === 0 ? "與前期持平" : `較前期 ${scoreDelta > 0 ? "+" : ""}${scoreDelta}`}</em></div>
           </div>
         </div>
       </section>
